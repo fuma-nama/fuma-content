@@ -11,7 +11,7 @@ import { flattenNode } from "@/utils/mdast/flatten";
 import { transformWikilinks } from "./wikilinks";
 import { transformBlocks } from "./blocks";
 
-const RegexCalloutHead = /^\[!(?<type>\w+)](?<collapsible>\+)?/;
+const RegexCalloutHead = /^\[!(?<type>[\w-]+)](?<collapsible>[+-])?/;
 
 export interface RemarkConvertOptions {
   resolver: VaultResolver;
