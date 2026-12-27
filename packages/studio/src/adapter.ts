@@ -8,31 +8,25 @@ import {
   unstable_honoMiddleware as honoMiddleware,
 } from "waku/internals";
 import { createHocuspocus } from "./hocuspocus";
-import { WebSocketServer } from "ws";
+import { type WebSocket, WebSocketServer } from "ws";
 
 const { DIST_PUBLIC } = constants;
-const { contextMiddleware, rscMiddleware, middlewareRunner } = honoMiddleware;
+const { rscMiddleware, middlewareRunner } = honoMiddleware;
 
 interface Options {
-  middlewareFns?: (() => MiddlewareHandler)[];
+  middlewareFns?: ((options: { app: Hono }) => MiddlewareHandler)[];
   middlewareModules?: Record<
     string,
     () => Promise<{
-      default: () => MiddlewareHandler;
+      default: (options: { app: Hono }) => MiddlewareHandler;
     }>
   >;
 }
 
 export default createServerEntryAdapter<Options>(
-  ({ processRequest, processBuild, config, isBuild, notFoundHtml }, options) => {
+  ({ processRequest, processBuild, config, isBuild }, options) => {
     const { middlewareFns = [], middlewareModules = {} } = options || {};
     const app = new Hono();
-    app.notFound((c) => {
-      if (notFoundHtml) {
-        return c.html(notFoundHtml, 404);
-      }
-      return c.text("404 Not Found", 404);
-    });
     if (isBuild) {
       app.use(
         `${config.basePath}*`,
@@ -50,8 +44,10 @@ export default createServerEntryAdapter<Options>(
         let clientConnection: ReturnType<typeof hocuspocus.hocuspocus.handleConnection>;
         return {
           onOpen(_evt, ws) {
-            ws.raw!.binaryType = "arraybuffer";
-            clientConnection = hocuspocus.hocuspocus.handleConnection(ws.raw!, c.req.raw, {});
+            // it is always created by the `WebSocketServer` below
+            const socket = ws.raw as WebSocket;
+            socket.binaryType = "arraybuffer";
+            clientConnection = hocuspocus.hocuspocus.handleConnection(socket, c.req.raw, {});
           },
           onMessage(evt) {
             clientConnection?.handleMessage(new Uint8Array(evt.data as never));
@@ -63,11 +59,10 @@ export default createServerEntryAdapter<Options>(
       }),
     );
 
-    app.use(contextMiddleware());
     for (const middlewareFn of middlewareFns) {
-      app.use(middlewareFn());
+      app.use(middlewareFn({ app }));
     }
-    app.use(middlewareRunner(middlewareModules));
+    app.use(middlewareRunner(middlewareModules, { app }));
     app.use(
       rscMiddleware({
         processRequest,

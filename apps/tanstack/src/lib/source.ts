@@ -1,4 +1,4 @@
-import { loader, type MetaData, type Source } from "fumadocs-core/source";
+import { loader, type MetaData, type StaticSource } from "fumadocs-core/source";
 import { docs } from "content/docs";
 import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
 
@@ -7,7 +7,7 @@ export const source = loader(mySource(), {
   plugins: [lucideIconsPlugin()],
 });
 
-function mySource(): Source<{
+function mySource(): StaticSource<{
   metaData: MetaData;
   pageData: (typeof docs)["$inferData"]["compiled"]["frontmatter"] & {
     id: string;
@@ -25,5 +25,5 @@ function mySource(): Source<{
         compiled: doc.compiled,
       },
     })),
-  } satisfies Source;
+  } satisfies StaticSource;
 }

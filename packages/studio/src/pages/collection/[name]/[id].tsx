@@ -3,12 +3,18 @@ import { studioHook } from "@/lib/content/index";
 import { Fragment } from "react";
 import type { PageProps } from "waku/router";
 import { CollectionViewHeader } from "@/components/collection/document/view";
-import { unstable_notFound } from "waku/router/server";
+import { requestNotFound } from "waku/router/server";
 
-export default async function Page({ id, name }: PageProps<"/collection/[name]/[id]">) {
-  const { collection, document } = await requireDocument(name, id).catch(() => {
-    unstable_notFound();
-  });
+export default async function Page({ params }: PageProps<"/collection/[name]/[id]">) {
+  const { id, name } = params;
+  const result = await requireDocument(name, id).catch(() => null);
+  if (!result) {
+    // it doesn't interrupt rendering, we have to return explicitly
+    requestNotFound();
+    return null;
+  }
+
+  const { collection, document } = result;
 
   return (
     <>

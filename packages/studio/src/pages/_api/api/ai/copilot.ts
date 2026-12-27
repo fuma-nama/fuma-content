@@ -15,7 +15,7 @@ export async function POST(request: Request) {
       maxOutputTokens: 50,
       model: `openai/${model}`,
       prompt,
-      system,
+      instructions: system,
       temperature: 0.7,
     });
 

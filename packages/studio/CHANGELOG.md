@@ -1,5 +1,23 @@
 # @fuma-content/studio
 
+## 2.1.2
+
+### Patch Changes
+
+- 18c05cb: Update dependencies, and fix document editors failing with "Cannot attach two providers with the same effective name"
+- Updated dependencies [1c455ad]
+- Updated dependencies [18c05cb]
+- Updated dependencies [a4a56be]
+  - fuma-content@1.5.0
+
+## 2.1.1
+
+### Patch Changes
+
+- Updated dependencies [c0fff35]
+- Updated dependencies [6927592]
+  - fuma-content@1.4.0
+
 ## 2.1.0
 
 ### Minor Changes

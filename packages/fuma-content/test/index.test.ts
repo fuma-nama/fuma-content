@@ -8,6 +8,7 @@ import { ValidationError } from "@/utils/validation";
 import { Core } from "@/core";
 import { parseFrontmatter } from "@/utils/frontmatter";
 import { dataCollection } from "@/collections/data";
+import { comarkCollection } from "@/collections/comark";
 
 test("format errors", async () => {
   const schema = z.object({
@@ -67,6 +68,20 @@ const cases: {
       collections: {
         docs: dataCollection({
           dir: path.join(baseDir, "./fixtures/generate-index"),
+        }),
+      },
+    }),
+  },
+  {
+    name: "comark",
+    config: defineConfig({
+      collections: {
+        docs: comarkCollection({
+          dir: path.join(baseDir, "./fixtures/generate-comark"),
+        }),
+        lazyDocs: comarkCollection({
+          dir: path.join(baseDir, "./fixtures/generate-comark"),
+          lazy: true,
         }),
       },
     }),
@@ -207,4 +222,37 @@ test("parse frontmatter", () => {
       "matter": "",
     }
   `);
+});
+
+test("parse frontmatter that ends at the end of the file", () => {
+  expect(parseFrontmatter("---\ntitle: Hello\n---")).toEqual({
+    matter: "---\ntitle: Hello\n---",
+    data: { title: "Hello" },
+    content: "",
+  });
+
+  // the closing delimiter must be the whole line
+  const unclosed = "---\ntitle: Hello\n---text";
+  expect(parseFrontmatter(unclosed)).toEqual({ matter: "", data: {}, content: unclosed });
+});
+
+test("parse an empty frontmatter", () => {
+  expect(parseFrontmatter("---\n---\nBody")).toEqual({
+    matter: "---\n---\n",
+    data: {},
+    content: "Body",
+  });
+
+  // a thematic break later in the content is not the end of the frontmatter
+  expect(parseFrontmatter("---\r\n---\r\n# Hello\n\ntext\n\n---\n\nmore").content).toBe(
+    "# Hello\n\ntext\n\n---\n\nmore",
+  );
+});
+
+test("parse frontmatter after a UTF-8 byte order mark", () => {
+  expect(parseFrontmatter("\uFEFF---\ntitle: Hello\n---\nBody")).toEqual({
+    matter: "---\ntitle: Hello\n---\n",
+    data: { title: "Hello" },
+    content: "Body",
+  });
 });

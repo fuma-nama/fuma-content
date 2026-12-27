@@ -1,4 +1,9 @@
-import { type InferPageType, loader, type Source, VirtualFile } from "fumadocs-core/source";
+import {
+  type InferPageType,
+  loader,
+  type StaticSource,
+  type VirtualFile,
+} from "fumadocs-core/source";
 import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
 import { docs } from "content/docs";
 import { meta } from "content/meta";
@@ -19,7 +24,7 @@ type PageData = (typeof docs)["$inferData"]["compiled"]["frontmatter"] & {
 };
 
 type MetaData = (typeof meta)["$inferData"]["data"];
-function mySource(): Source<{
+function mySource(): StaticSource<{
   metaData: MetaData;
   pageData: PageData;
 }> {
