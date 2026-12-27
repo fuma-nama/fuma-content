@@ -1,5 +1,20 @@
 # fuma-content
 
+## 1.5.0
+
+### Minor Changes
+
+- 18c05cb: Update dependencies
+
+  - comark `0.11`: parser options & plugins follow the new version, see [its releases](https://github.com/comarkdown/comark/releases) (e.g. the `html` option is removed, and the `linkify` & `security` plugins are enabled by default).
+  - js-yaml v5: dates, merge keys and empty documents are parsed as before, but numbers follow YAML 1.2 (`1_000` and `0b11` are now strings), and the `!!set` tag is no longer supported.
+  - chokidar v6
+
+### Patch Changes
+
+- 1c455ad: read frontmatter at the end of a file, in an empty block, and after a UTF-8 byte order mark
+- a4a56be: obsidian: support the `-` (folded) callout marker and hyphens in custom callout types
+
 ## 1.4.0
 
 ### Minor Changes

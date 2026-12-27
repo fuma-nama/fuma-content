@@ -1,6 +1,6 @@
 {
   "name": "@fuma-content/studio",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "The studio integration of Fuma Content",
   "keywords": [
     "Contentlayer",
@@ -157,7 +157,7 @@
     "zod": "^4.6.7"
   },
   "peerDependencies": {
-    "fuma-content": "^1.4.0"
+    "fuma-content": "^1.5.0"
   },
   "inlinedDependencies": {
     "bundle-name": "4.1.1",
