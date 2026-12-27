@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useEffectEvent, useState } from "react";
 import Editor from "@monaco-editor/react";
-import { load, dump } from "js-yaml";
+import { dump } from "js-yaml";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
+import { parseYaml } from "@/lib/yaml";
 import { MonacoBinding } from "y-monaco";
 import { useHocuspocusProvider, useIsSync } from "@/lib/yjs/provider";
 import { applyJsonObject } from "mutative-yjs";
@@ -18,15 +19,17 @@ export function YamlEditor({ className, field }: { field: string; className?: st
   const ydata = provider.document.getMap(field);
   const ytext = provider.document.getText(`${field}:text`);
 
-  if (isSync && ytext.length === 0) {
-    ytext.insert(0, dump(ydata.toJSON()));
-  }
+  useEffect(() => {
+    if (isSync && ytext.length === 0) {
+      ytext.insert(0, dump(ydata.toJSON()));
+    }
+  }, [isSync, ytext, ydata]);
 
   const onTextUpdate = useEffectEvent((_events: Y.YEvent<any>[], t: Y.Transaction) => {
     if (!t.local) return;
 
     try {
-      applyJsonObject(ydata, load(ytext.toString()) as never);
+      applyJsonObject(ydata, parseYaml(ytext.toString()) as never);
       setError(null);
     } catch (e) {
       if (e instanceof Error) {

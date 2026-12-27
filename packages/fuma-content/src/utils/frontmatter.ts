@@ -1,7 +1,7 @@
 /**
  * Inspired by https://github.com/jonschlinkert/gray-matter
  */
-import { load } from "js-yaml";
+import { parseYaml } from "./yaml";
 
 interface Output {
   /**
@@ -29,7 +29,7 @@ export function parseFrontmatter(input: string): Output {
   output.matter = match[0];
   output.content = source.slice(match[0].length);
 
-  const loaded = load(match[1] ?? "");
+  const loaded = parseYaml(match[1] ?? "");
   output.data = loaded ?? {};
 
   return output;

@@ -10,7 +10,7 @@ import type { Awaitable } from "@/types";
 import { asyncPipe } from "@/utils/pipe";
 import { FileSystemCollection, FileSystemCollectionConfig } from "./fs";
 import path from "node:path";
-import type { ComarkTree, ParseOptions } from "comark";
+import type { MarkdownDocument as ComarkTree, ParserOptions as ParseOptions } from "comark";
 import { type AsyncCache, createCache } from "@/utils/async-cache";
 
 interface CompilationContext {
@@ -277,4 +277,4 @@ function comarkLoader(): LoaderConfig {
   };
 }
 
-export type { ComarkTree, ParseOptions } from "comark";
+export type { MarkdownDocument as ComarkTree, ParserOptions as ParseOptions } from "comark";

@@ -93,6 +93,7 @@ export function UnknownNodeComponent(props: PlateElementProps<UnknownNode>) {
           </pre>
         )}
       </div>
+      {props.children}
     </PlateElement>
   );
 }

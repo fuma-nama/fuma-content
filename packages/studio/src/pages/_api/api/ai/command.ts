@@ -9,6 +9,7 @@ import {
   generateText,
   streamText,
   tool,
+  toUIMessageStream,
 } from "ai";
 import { type SlateEditor, createSlateEditor, nanoid } from "@platejs/core";
 import { z } from "zod";
@@ -128,7 +129,7 @@ export async function POST(request: Request) {
           },
         });
 
-        writer.merge(stream.toUIMessageStream({ sendFinish: false }));
+        writer.merge(toUIMessageStream({ stream: stream.stream, sendFinish: false }));
       },
     });
 
