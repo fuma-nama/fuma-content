@@ -4,7 +4,8 @@ import { FileStudioDocument } from "../file";
 import { DataCollection } from "fuma-content/collections/data";
 import fs from "node:fs/promises";
 import { getJSONSchema } from "fuma-content";
-import { dump, load } from "js-yaml";
+import { dump } from "js-yaml";
+import { parseYaml } from "@/lib/yaml";
 
 export class DataStudioDocument extends FileStudioDocument {
   readonly encoderDecoder: EncoderDecoder;
@@ -34,7 +35,7 @@ export const encoderDecoders = {
       return dump(data);
     },
     decode(content) {
-      return load(content);
+      return parseYaml(content);
     },
   },
 } satisfies Record<string, EncoderDecoder>;

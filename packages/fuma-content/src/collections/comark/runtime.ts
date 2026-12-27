@@ -1,8 +1,8 @@
 import type { GetCollectionConfig } from "@/types";
 import { FileCollectionStore } from "@/collections/runtime/file-store";
-import type { ComarkTree } from "comark";
+import type { MarkdownDocument } from "comark";
 
-export type ParsedComark<Frontmatter> = Omit<ComarkTree, "frontmatter"> & {
+export type ParsedComark<Frontmatter> = Omit<MarkdownDocument, "frontmatter"> & {
   frontmatter: Frontmatter;
 };
 

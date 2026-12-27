@@ -44,8 +44,8 @@ export function createComarkLoader({ getCore }: DynamicCore): Loader {
         };
       }
 
-      const { parse } = await import("comark");
-      let tree = await parse(value, await collection?.getComarkOptions("bundler"));
+      const { parseMarkdown } = await import("comark");
+      let tree = await parseMarkdown(value, await collection?.getComarkOptions("bundler"));
       tree.frontmatter = matter.data as Record<string, unknown>;
 
       if (collection?.tree) {

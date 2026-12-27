@@ -90,15 +90,11 @@ export function HocuspocusContextProvider({
   }, [name, ws]);
   const [synced, setSynced] = useState(() => provider.synced);
 
+  // attach on commit: providers created by discarded renders (e.g. suspended) must not be attached, only one is allowed per document name
   useEffect(() => {
-    return () => {
-      if (provider.isAttached) provider.detach();
-    };
-  }, []);
-
-  if (typeof window !== "undefined" && !provider.isAttached) {
     provider.attach();
-  }
+    return () => provider.detach();
+  }, [provider]);
 
   return (
     <ProviderContext value={useMemo(() => ({ provider, synced }), [provider, synced])}>

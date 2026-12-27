@@ -12,12 +12,12 @@
     "format": "oxfmt"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.15",
-    "@changesets/cli": "^2.31.0",
-    "oxfmt": "^0.48.0",
-    "turbo": "^2.9.12",
+    "@biomejs/biome": "^2.6.12",
+    "@changesets/cli": "^3.2.0",
+    "oxfmt": "^0.84.0",
+    "turbo": "^2.11.17",
     "typescript-config": "workspace:*",
-    "vitest": "^4.1.5"
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=24"
